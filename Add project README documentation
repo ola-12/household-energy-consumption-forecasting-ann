@@ -1,0 +1,147 @@
+# Household Energy Consumption Forecasting Using Artificial Neural Networks (ANN)
+
+## 1. Project Overview
+
+This project investigates short-term household appliance energy consumption forecasting using statistical analysis, time-series feature engineering, and machine learning.
+
+Using the **UCI Appliances Energy Prediction dataset**, I developed and evaluated models to predict household appliance energy consumption 10 minutes ahead.
+
+The project compares three forecasting approaches:
+
+- Persistence Baseline
+- Linear Regression with Lag Features
+- Artificial Neural Network (ANN) with Lag Features
+
+The objective is to assess predictive performance, compare model generalisation, and understand whether a neural network provides an advantage over simpler forecasting methods.
+
+## 2. Dataset Description
+
+**Dataset:** Appliances Energy Prediction  
+**Source:** UCI Machine Learning Repository  
+**Link:** https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction
+
+The dataset contains 19,735 observations recorded at 10-minute intervals, with 29 original variables describing appliance energy consumption and environmental conditions.
+
+The target variable is `Appliances`, measured in watt-hours (Wh).
+
+## 3. Project Workflow
+
+The analysis followed these stages:
+
+1. Data loading and initial inspection.
+2. Data quality checks, including missing values and duplicate records.
+3. Exploratory Data Analysis (EDA).
+4. Time-based feature engineering.
+5. Lag and rolling-window feature creation.
+6. Chronological training, validation, and test splitting.
+7. Feature scaling using StandardScaler fitted on the training data.
+8. Baseline and machine learning model development.
+9. Model evaluation and comparison.
+10. Residual analysis and interpretation.
+
+## 4. Feature Engineering
+
+The forecasting task was designed to predict appliance energy consumption at the next 10-minute interval.
+
+Engineered features included:
+
+- Hour of the day
+- Day of the week
+- Month
+- Cyclical hour features (sine and cosine)
+- Previous appliance consumption values (10, 20, and 30 minutes)
+- Rolling mean of previous consumption readings
+
+The final modelling dataset contained 19,731 observations and 33 input features.
+
+A chronological split was used:
+- Training: 70%
+- Validation: 15%
+- Testing: 15%
+
+The data was not randomly shuffled, preserving the temporal order of observations.
+
+## 5. Models Developed
+
+### Persistence Baseline
+Uses the current appliance consumption reading as the prediction for the next 10-minute interval.
+
+### Linear Regression with Lag Features
+Uses engineered time-based and historical consumption features to estimate future appliance energy consumption.
+
+### Artificial Neural Network (ANN)
+A feedforward neural network with three hidden layers containing 128, 64, and 32 neurons, respectively, followed by a single linear output neuron.
+
+The ANN was trained using the Adam optimiser and Mean Squared Error loss, with early stopping to help control overfitting.
+
+## 6. Model Evaluation
+
+The models were evaluated using:
+
+- **MAE:** Mean Absolute Error
+- **RMSE:** Root Mean Squared Error
+- **R²:** Coefficient of Determination
+
+### Final Test Results
+
+| Model | MAE (Wh) | RMSE (Wh) | R² |
+|---|---:|---:|---:|
+| Persistence | 26.7376 | 66.8369 | 0.4590 |
+| Linear Regression + Lags | 28.7417 | 60.9444 | 0.5502 |
+| ANN + Lags | 41.9075 | 66.1980 | 0.4693 |
+
+### Interpretation
+
+- Persistence achieved the lowest MAE, indicating the smallest average absolute prediction error.
+- Linear Regression with lag features achieved the lowest RMSE and highest R² on the test set.
+- The ANN achieved weaker test performance than Linear Regression with lag features and showed a noticeable gap between validation and test performance.
+
+These findings demonstrate that a more complex model does not necessarily produce better forecasting results.
+
+## 7. Conclusion
+
+The project demonstrates the importance of comparing machine learning models against simple forecasting baselines.
+
+Although the ANN achieved competitive validation results, it did not outperform Linear Regression with lag features on the final test set.
+
+Linear Regression with lag features provided the strongest overall performance in terms of RMSE and R², while the Persistence baseline achieved the lowest MAE.
+
+The results highlight the value of time-series feature engineering, chronological evaluation, and careful model selection.
+
+## 8. Limitations and Recommendations
+
+Potential areas for further investigation include:
+
+- Testing additional forecasting algorithms.
+- Exploring LSTM and other sequence-based neural network architectures.
+- Conducting further hyperparameter optimisation using validation data.
+- Investigating prediction errors during periods of unusually high consumption.
+- Evaluating performance on additional household energy datasets.
+
+The findings are limited to the dataset and forecasting setup used in this project.
+
+## 9. Tools and Technologies
+
+- Python
+- Google Colab
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- TensorFlow / Keras
+
+## 10. Project Notebook
+
+The complete analysis, including data exploration, feature engineering, model development, evaluation, visualisations, and residual analysis, is available in:
+
+`Household_Energy_Consumption_Forecasting_ANN.ipynb`
+
+## 11. Author
+
+**Olayiwola Habeeb**
+
+Data Analyst | Statistician | Machine Learning Practitioner
+
+- GitHub: https://github.com/ola-12
+- Kaggle: https://www.kaggle.com/olayiwolahabeeb
